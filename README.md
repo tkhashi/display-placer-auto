@@ -61,10 +61,12 @@ source ~/.zshrc
 ### 基本コマンド
 
 ```bash
-# ミラーリングモード（外部ディスプレイ主体）
+# ミラーリングモード（デフォルト）
+./display-placer-auto
+# または
 ./display-placer-auto mirror
 
-# 元設定に復元（MacBook主体）
+# 復元モード
 ./display-placer-auto restore
 
 # ヘルプ表示

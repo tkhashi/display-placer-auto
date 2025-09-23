@@ -17,12 +17,14 @@ print_usage() {
     echo "Usage: $SCRIPT_NAME {mirror|restore|--help|--version}"
     echo ""
     echo "Commands:"
-    echo "  mirror   Set external display as primary with mirroring"
+    echo "  mirror   Set external display as primary with mirroring (default)"
     echo "  restore  Restore original configuration (MacBook as primary)"
     echo ""
     echo "Options:"
     echo "  --help    Show this help message"
     echo "  --version Show version information"
+    echo ""
+    echo "Note: Running without arguments defaults to 'mirror' command"
     echo ""
     echo "Requirements:"
     echo "  - macOS with displayplacer installed (brew install displayplacer)"
@@ -203,7 +205,7 @@ execute_restore_fallback() {
 # Main execution
 main() {
     case "${1:-}" in
-        "mirror")
+        "mirror"|"")
             check_displayplacer
             parse_displays
             execute_mirror
@@ -220,12 +222,6 @@ main() {
         "--version"|"-v")
             print_version
             exit 0
-            ;;
-        "")
-            log_error "No command specified"
-            echo ""
-            print_usage
-            exit 1
             ;;
         *)
             log_error "Unknown command: $1"

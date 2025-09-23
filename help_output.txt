@@ -1,0 +1,15 @@
+Usage: display-placer-auto {mirror|restore|--help|--version}
+
+Commands:
+  mirror   Set external display as primary with mirroring (default)
+  restore  Restore original configuration (MacBook as primary)
+
+Options:
+  --help    Show this help message
+  --version Show version information
+
+Note: Running without arguments defaults to 'mirror' command
+
+Requirements:
+  - macOS with displayplacer installed (brew install displayplacer)
+  - At least 2 displays connected (built-in + external)
